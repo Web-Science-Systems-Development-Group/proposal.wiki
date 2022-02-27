@@ -1,0 +1,39 @@
+# API Specification
+
+This is the specification we will plan on following for our application's REST API.
+
+## Discoverability
+
+All endpoints will point back to their version root (e.g. `/api/v1/`) which returns a list of all the available endpoints you can send requests to. It also returns the URL to the API root (`/api`) which returns each available version of the API. This makes our API fully discoverable but saves bandwidth for the functional endpoints that are frequently used.
+
+## Authentication
+
+TODO
+
+## Map
+
+> `GET api/` - Returns all versions of the API. Used for discoverability.<br>
+>> `GET v1/` - Returns all available endpoints. Used for discoverability.<br>
+>>> `GET account/` - Gets the current account data. Requires auth. Returns: 200, 401<br>
+>>> `PUT account/` - Creates an account. Returns: 201, 400<br>
+>>>> `PATCH :id/` - Updates an already existing account. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>> `DELETE :id/` - Deletes an already existing account. Requires auth. Returns: 204, 400, 401, 403, 404<br>
+>>>> `GET :id/` - Gets an account. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>> <br>
+>>>> `POST login/` - Logs into an account. Requires NOT auth. Returns: 200, 400, 401, 403<br>
+>>>> `GET logout/` - Logs out of an account, if logged in. Returns: 200, 400<br>
+>>>
+>>> `GET portfolio/` - Get all of the stocks and crypto currencies you are currently invested in. Requires auth. Returns: 200, 401, 403<br>
+>>> `GET stock/` - Get a list of stocks. Returns: 200<br>
+>>>> `GET :ticker/` - Get more detailed data about a given stock. Returns: 200, 404<br>
+>>>> `POST :ticker/` - Submits a transaction to be processed for a given stock. Requires auth. Returns: 202, 401<br>
+>>>
+>>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
+>>>> `GET :ticker/` - Get more detailed data about a given crypto currency. Returns: 200, 404<br>
+>>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency. Requires auth. Returns: 202, 401<br>
+>>>
+>>> `GET leaderboard/` - Get a list of available leaderboards and their titles. Returns: 200<br>
+>>>> `GET :id/` - Get all of the top positions on a given leaderboard. If authenticated, returns your position as well. Returns: 200, 404<br>
+>>>>> `GET :user/` - Get a specific user's position on the leaderboard. Returns: 200, 404<br>
+>>>
+>>> `GET news/` - Get the latest stock news. Returns: 200<br>
