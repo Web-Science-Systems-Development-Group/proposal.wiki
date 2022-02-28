@@ -10,6 +10,10 @@ All endpoints will point back to their version root (e.g. `/api/v1/`) which retu
 
 TODO
 
+## Modifications
+
+This spec is not necessarily complete. As the app progresses and design choices are made, modifications to the spec may need to be made, such as for account validation.
+
 ## Map
 
 > `GET api/` - Returns all versions of the API. Used for discoverability.<br>
@@ -23,14 +27,16 @@ TODO
 >>>> `POST login/` - Logs into an account. Requires NOT auth. Returns: 200, 400, 401, 403<br>
 >>>> `GET logout/` - Logs out of an account, if logged in. Returns: 200, 400<br>
 >>>
+>>> `GET following/` - Get all of the stocks and crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
 >>> `GET portfolio/` - Get all of the stocks and crypto currencies you are currently invested in. Requires auth. Returns: 200, 401, 403<br>
 >>> `GET stock/` - Get a list of stocks. Returns: 200<br>
 >>>> `GET :ticker/` - Get more detailed data about a given stock. Returns: 200, 404<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given stock. Requires auth. Returns: 202, 401<br>
+>>>>> `GET :time/` - Get more detailed data about a given stock for a given timespan. Returns: 200, 404<br>
 >>>
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
->>>> `GET :ticker/` - Get more detailed data about a given crypto currency. Returns: 200, 404<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency. Requires auth. Returns: 202, 401<br>
+>>>>> `GET :time/` - Get more detailed data about a given crypto currency for a given timespan. Returns: 200, 404<br>
 >>>
 >>> `GET leaderboard/` - Get a list of available leaderboards and their titles. Returns: 200<br>
 >>>> `GET :id/` - Get all of the top positions on a given leaderboard. If authenticated, returns your position as well. Returns: 200, 404<br>
