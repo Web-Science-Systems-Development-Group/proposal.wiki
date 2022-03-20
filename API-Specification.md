@@ -8,7 +8,9 @@ All endpoints will point back to their version root (e.g. `/api/v1/`) which retu
 
 ## Authentication
 
-TODO
+This application is planned to support SAML 2.0 as the main and only way to authenticate in its initial release. For this, use the SAML2 SP protocol. More information on this will come later, if necessary.
+
+During development, you may use a basic `Authorization` header, where the username is the account you want to log into and the password is a shared password set in your application's config file. This method of Authorization should only work on `localhost`, if the password is correct, and if the application was launched in development mode.
 
 ## Modifications
 
