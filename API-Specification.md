@@ -46,7 +46,7 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>>> `DELETE :member/` - Remove a member from this classroom. Can also remove yourself. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
 >>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
->>> `GET portfolio/` - Get all of the crypto currencies you are currently invested in. Requires auth. Returns: 200, 401, 403<br>]
+>>> `GET account/` - Get all of the crypto currencies you are currently invested in in a given account. Requires auth. Returns: 200, 401, 403<br>]
 >>>
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency. Requires auth. Returns: 202, 401<br>
