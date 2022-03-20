@@ -10,28 +10,28 @@ All endpoints will point back to their version root (e.g. `/api/v1/`) which retu
 
 This application is planned to support SAML 2.0 as the main and only way to authenticate in its initial release. For this, use the SAML2 SP protocol. More information on this will come later, if necessary.
 
-During development, you may use a basic `Authorization` header on the `/login` endpoint, where the username is the account you want to log into and the password is a shared password set in your application's config file. This method of Authorization should only work on `localhost`, if the password is correct, and if the application was launched in development mode.
+During development, you may use a basic `Authorization` header on the `/login` endpoint, where the username is the user you want to log into and the password is a shared password set in your application's config file. This method of Authorization should only work on `localhost`, if the password is correct, and if the application was launched in development mode.
 
 Once authenticated, the browser will receive a bearer token. This token can be sent to the API via the header `Authorization: Bearer <token>`. Eventually, this token will expire, the server will no longer recognize it as valid, and they will have to re-authenticate with the IdP. The client should automatically send a request to the `/login` endpoint.
 
 ## Modifications
 
-This spec is not necessarily complete. As the app progresses and design choices are made, modifications to the spec may need to be made, such as for account validation.
+This spec is not necessarily complete. As the app progresses and design choices are made, modifications to the spec may need to be made.
 
 ## Map
 
 > `GET api/` - Returns all versions of the API. Used for discoverability.<br>
 >> `GET v1/` - Returns all available endpoints. Used for discoverability.<br>
->>> `GET account/` - Gets the current account data. Requires auth. Returns: 200, 401<br>
->>> `PUT account/` - Creates an account. Returns: 201, 400<br>
->>>> `PATCH :id/` - Updates an already existing account. Requires auth. Returns: 200, 400, 401, 403, 404<br>
->>>> `DELETE :id/` - Deletes an already existing account. Requires auth. Returns: 204, 400, 401, 403, 404<br>
->>>> `GET :id/` - Gets an account. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>> `GET user/` - Gets the current user data. Requires auth. Returns: 200, 401<br>
+>>> `PUT user/` - Creates a user. Returns: 201, 400<br>
+>>>> `PATCH :id/` - Updates an already existing user. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>> `DELETE :id/` - Deletes an already existing user. Requires auth. Returns: 204, 400, 401, 403, 404<br>
+>>>> `GET :id/` - Gets a user. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>> <br>
->>>> `GET login/` - Initiates login for an account via SAML 2.0. Requires NOT auth. Returns: 200, 403<br>
+>>>> `GET login/` - Initiates login for a user via SAML 2.0. Requires NOT auth. Returns: 200, 403<br>
 >>>>>`POST verify/` - Verify a given SAML response. Requires NOT auth. Returns: 200, 400, 401, 403<br>
 >>>>
->>>> `GET logout/` - Logs out of an account, if logged in. Returns: 200<br>
+>>>> `GET logout/` - Logs out of a user, if logged in. Returns: 200<br>
 >>>
 >>> `GET classroom/` - Get a list of your current classrooms. Requires auth. Returns: 200, 401, 403<br>
 >>> `POST classroom/` - Join a classroom via a classroom code. Requires auth. Returns: 200, 400, 401, 403, 404<br>
@@ -40,7 +40,7 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>> `PATCH :id/` - Update classroom settings. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>> `DELETE :id/` - Delete a classroom. Requires auth. Returns: 204, 401, 403, 404<br>
 >>>>> `GET members/` - Get a list of members of this classroom, along with their role and a brief summary of their account. Requires auth. Returns: 200, 401, 403, 404<br>
->>>>> `PUT members/` - Add an account to this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>>> `PUT members/` - Add a user to this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>>>> `GET :member/` - Get membership information about a specific member of this classroom. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>>>> `PATCH :member/` - Update membership status of a specific member of this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>>>> `DELETE :member/` - Remove a member from this classroom. Can also remove yourself. Requires auth. Returns: 200, 401, 403, 404<br>
