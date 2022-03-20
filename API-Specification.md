@@ -10,7 +10,9 @@ All endpoints will point back to their version root (e.g. `/api/v1/`) which retu
 
 This application is planned to support SAML 2.0 as the main and only way to authenticate in its initial release. For this, use the SAML2 SP protocol. More information on this will come later, if necessary.
 
-During development, you may use a basic `Authorization` header, where the username is the account you want to log into and the password is a shared password set in your application's config file. This method of Authorization should only work on `localhost`, if the password is correct, and if the application was launched in development mode.
+During development, you may use a basic `Authorization` header on the `/login` endpoint, where the username is the account you want to log into and the password is a shared password set in your application's config file. This method of Authorization should only work on `localhost`, if the password is correct, and if the application was launched in development mode.
+
+Once authenticated, the browser will receive a bearer token. This token can be sent to the API via the header `Authorization: Bearer <token>`. Eventually, this token will expire, the server will no longer recognize it as valid, and they will have to re-authenticate with the IdP. The client should automatically send a request to the `/login` endpoint.
 
 ## Modifications
 
@@ -26,8 +28,10 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>> `DELETE :id/` - Deletes an already existing account. Requires auth. Returns: 204, 400, 401, 403, 404<br>
 >>>> `GET :id/` - Gets an account. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>> <br>
->>>> `POST login/` - Logs into an account. Requires NOT auth. Returns: 200, 400, 401, 403<br>
->>>> `GET logout/` - Logs out of an account, if logged in. Returns: 200, 400<br>
+>>>> `GET login/` - Initiates login for an account via SAML 2.0. Requires NOT auth. Returns: 200, 403<br>
+>>>>>`POST verify/` - Verify a given SAML response. Requires NOT auth. Returns: 200, 400, 401, 403<br>
+>>>>
+>>>> `GET logout/` - Logs out of an account, if logged in. Returns: 200<br>
 >>>
 >>> `GET following/` - Get all of the stocks and crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
 >>> `GET portfolio/` - Get all of the stocks and crypto currencies you are currently invested in. Requires auth. Returns: 200, 401, 403<br>
