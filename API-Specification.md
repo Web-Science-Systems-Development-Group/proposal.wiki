@@ -45,7 +45,10 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>>> `PATCH :member/` - Update membership status of a specific member of this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>>>> `DELETE :member/` - Remove a member from this classroom. Can also remove yourself. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
->>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
+>>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401<br>
+>>>> `PUT :ticker/` - Start following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
+>>>> `DELETE :ticker/` - Stop following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
+>>>
 >>> `GET accounts/` - Get a list of accounts you own. Requires auth. Returns: 200, 401<br>
 >>> `PUT accounts/` - Create a new personal account. Managed accounts are done via classrooms. Requires auth. Returns: 200, 400, 401<br>
 >>>> `GET :id/` - Get information about a specific account you own or you manage. Requires auth. Returns: 200, 401, 403, 404<br>
