@@ -33,12 +33,19 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>
 >>>> `GET logout/` - Logs out of an account, if logged in. Returns: 200<br>
 >>>
->>> `GET following/` - Get all of the stocks and crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
->>> `GET portfolio/` - Get all of the stocks and crypto currencies you are currently invested in. Requires auth. Returns: 200, 401, 403<br>
->>> `GET stock/` - Get a list of stocks. Returns: 200<br>
->>>> `GET :ticker/` - Get more detailed data about a given stock. Returns: 200, 404<br>
->>>> `POST :ticker/` - Submits a transaction to be processed for a given stock. Requires auth. Returns: 202, 401<br>
->>>>> `GET :time/` - Get more detailed data about a given stock for a given timespan. Returns: 200, 404<br>
+>>> `GET classroom/` - Get a list of your current classrooms. Requires auth. Returns: 200, 401, 403<br>
+>>> `PUT classroom/` - Create a classroom. Requires auth. Returns: 200, 400, 401, 403<br>
+>>>> `GET :id/` - Get a classroom with a specified ID. If the user is an Instructor, they may get different info from a Student. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>> `PATCH :id/` - Update classroom settings. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>> `DELETE :id/` - Delete a classroom. Requires auth. Returns: 204, 401, 403, 404<br>
+>>>>> `GET members/` - Get a list of members of this classroom, along with their role and a brief summary of their account. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>>> `PUT members/` - Add an account to this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>>>> `GET :member/` - Get membership information about a specific member of this classroom. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>>>> `PATCH :member/` - Update membership status of a specific member of this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
+>>>>>> `DELETE :member/` - Remove a member from this classroom. Can also remove yourself. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>
+>>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
+>>> `GET portfolio/` - Get all of the crypto currencies you are currently invested in. Requires auth. Returns: 200, 401, 403<br>]
 >>>
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency. Requires auth. Returns: 202, 401<br>
@@ -48,4 +55,4 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>> `GET :id/` - Get all of the top positions on a given leaderboard. If authenticated, returns your position as well. Returns: 200, 404<br>
 >>>>> `GET :user/` - Get a specific user's position on the leaderboard. Returns: 200, 404<br>
 >>>
->>> `GET news/` - Get the latest stock news. Returns: 200<br>
+>>> `GET news/` - Get the latest crypto currency news. Returns: 200<br>
