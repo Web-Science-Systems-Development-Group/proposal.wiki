@@ -46,10 +46,14 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>>> `DELETE :member/` - Remove a member from this classroom. Can also remove yourself. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
 >>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401, 403<br>
->>> `GET account/` - Get all of the crypto currencies you are currently invested in in a given account. Requires auth. Returns: 200, 401, 403<br>]
+>>> `GET accounts/` - Get a list of accounts you own. Requires auth. Returns: 200, 401<br>
+>>> `PUT accounts/` - Create a new personal account. Managed accounts are done via classrooms. Requires auth. Returns: 200, 400, 401<br>
+>>>> `GET :id/` - Get information about a specific account you own or you manage. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>> `PATCH :id/` - Update information about your account, or the account you manage. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>> `DELETE :id/` - Delete an account, or an account you manage. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
->>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency. Requires auth. Returns: 202, 401<br>
+>>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency under a given account. Requires auth. Returns: 202, 401<br>
 >>>>> `GET :time/` - Get more detailed data about a given crypto currency for a given timespan. Returns: 200, 404<br>
 >>>
 >>> `GET leaderboard/` - Get a list of available leaderboards and their titles. Returns: 200<br>
