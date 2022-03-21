@@ -78,6 +78,7 @@ Admins can set up their classroom to automatically create a new wallet for stude
 
 | Property | Description | Required? |
 |----------|-------------|-----------|
+| `name` | Friendly name for this classroom. | No |
 | `codes` | Array of codes which users can use to join the classroom. Having multiple codes allows the instructor to track how a user joined based off of what code they used. | No |
 | `admins` | Array of Mongo object IDs referring to users who have admin permissions over this classroom. I.e., instructors. | Yes |
 | `students` | Array of Mongo object IDs referring to users who are students within this classroom. Admins are auto-added to their classroom-created wallets, and therefore see all their transactions. | No |
