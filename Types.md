@@ -103,7 +103,7 @@ In these blockchains, there is no central exchange wallet, since the market is t
 | Real World | Application |
 |-------------|------------|
 | Blockchains are at least partially decentralized, and therefore require a consensus algorithm. | All blockchains are centrally controlled, and therefore a consensus algorithm is not required. |
-| Blockchains do not have a single exchange; instead they're created by the free market. | In virtual blockchains, an exchange is inherent. |
+| Blockchains do not have a single exchange; instead they're created by the free market. | In virtual blockchains, an exchange is inherent as that is their sole purpose. |
 | Blockchains are not required to have a ticker. | You must have a ticker for each blockchain in our application because wallets are universal. | 
 
 ## Transaction
