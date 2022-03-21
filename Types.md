@@ -13,7 +13,7 @@ Users are individual accounts from the SAML IdP.
 | `id` | SAML ID of this account. No strict requirements on how this ID is structured, as it will depend on the SAML IdP. Not necessarily unique! If the user controlling this SAML ID has deleted an account, it could still exist in the DB. However, there will be no duplicate non-deleted users. | Yes |
 | `created` | Timestamp of when this user was created. | No |
 | `type` | Either "Personal", "Student", or "Instructor". If not set, presumably the user has not set up their user account yet and should be shown the intro screen. | No |
-| `deleted` | Timestamp of when this user was deleted. Deleted users are stored temporarily in case they need to be restored, but they should not be stored permanently. | No |
+| `following` | Array of blockchain tickers which this user is following. | No |
 
 ## Session
 
@@ -42,6 +42,7 @@ Wallets are central controllers over a set of funds.
 | `admins` | Array of Mongo object IDs for users which have Admin controls over a wallet. Admins are able to add/remove funds, revert virtual transactions, etc. | No |
 | `members` | Array of Mongo object IDs for users which have basic controls over a wallet. Basic members are able to trade currencies with a wallet, but can't add new funds, etc. | No |
 | `balance` | Object containing the balance of this wallet in different currencies, including dollars. | Yes |
+| `classroom` | Mongo object ID of the classroom which created this wallet. Classrooms are able to restrict permissions of members for their wallets. Wallet admins are synced with classroom admins, with the option of including the student. | No |
 
 ### Differences from the real world
 
@@ -69,9 +70,10 @@ In these blockchains, there is no central exchange wallet, since the market is t
 |----------|-------------|-----------|
 | `ticker` | Ticker of this currency. Must be unique. | Yes |
 | `type` | Either "Virtual" or "Simple". | Yes |
-| `admins` | A list of Mongo object IDs referring to the admins of this blockchain. Admins can add and remove from 
+| `admins` | A list of Mongo object IDs referring to the admins of this blockchain. Admins can add and remove from the exchange. Virtual blockchains don't have admins. |
 | `exchange` | Exchange wallet identifier which will buy and sell at market value in virtual markets. In simple markets, they are responsible for distributing currency upon consensus. | No |
 | `consensus_algorithm` | Algorithm to use for consensus (i.e. "proof of ____") on simple blockchains. Since the blockchain is centralized, proof is not necessary, but only for educational value and to stimulate the economy. | No |
+| `classroom` | Classroom which this blockchain belongs to, if one exists. This automatically syncs the classroom and blockchain admin list, and allows admins to auto-add currencies to student wallets. | No |
 
 ### Differences from the real world
 
@@ -91,6 +93,7 @@ Transactions are between two wallets upon a blockchain.
 | `blockchain` | Blockchain which this transaction is on. | Yes |
 | `to` | Wallet identifier that the funds are being sent to. | Yes |
 | `from` | Wallet identifier that the funds are being sent from. | Yes |
+| `initiator` | Since wallets can be shared, this is the Mongo object ID of the user who initiated this transaction. | No |
 | `value` | Amount of currency which is being transferred. | Yes |
 | `proven` | Whether or not this transaction has been proven. If the parent blockchain doesn't have a proof system enabled, this is just immediately true. | No |
 
@@ -102,3 +105,22 @@ Transactions are between two wallets upon a blockchain.
 | Transactions are final. | Transactions can be reversed by a market admin, as long as a new transaction has not yet been written on it. |
 | Transactions must be proven. | Proof is not required, but a feature which can be enabled by market admins. |
 | Transactions are often proven in bulk. | If proof is used, each transaction is proven individually due to the small market size. |
+
+## Classroom
+
+Classrooms are a way for instructors to monitor the transactions of their students.
+
+Admins can set up their classroom to automatically create a new wallet for students when they join, which will be linked to this classroom, giving the admins the ability to restrict wallet permissions. Classrooms should be able to control the following in the wallets they create:
+- Deny students deleting the wallet
+- Deny students (with admin permissions) from being able to add other users to the wallet
+- Do not add students to wallet admin list when created
+- Set starting balances for virtual blockchains upon creation
+- Set starting balances for simple blockchains which are part of this classroom upon creation
+- Auto-delete wallet when student leaves classroom
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `codes` | Array of codes which users can use to join the classroom. Having multiple codes allows the instructor to track how a user joined based off of what code they used. | No |
+| `admins` | Array of Mongo object IDs referring to users who have admin permissions over this classroom. I.e., instructors. | Yes |
+| `students` | Array of Mongo object IDs referring to users who are students within this classroom. Admins are auto-added to their classroom-created wallets, and therefore see all their transactions. | No |
+| `autowallet` | Settings for the wallet automatically created when a student joins. If not provided then a wallet won't be auto-created. | No |
