@@ -6,6 +6,37 @@ There are multiple types of objects and states of our application. We will be us
 
 Users are individual accounts from the SAML IdP authentication server.
 
+### Account creation process 
+
+#### Personal accounts
+- A wallet is auto-created when the account is created.
+- User is prompted to enter their starting balance.
+- User is brought to their dashboard, where they can see their balance and buy and sell crypto currencies.
+- On the dashboard, there is a button for the user to create new wallets.
+- Users may go into their settings to create a new Blockchain.
+
+#### Student account
+- User does not have a wallet created for them.
+- User is prompted to enter a classroom code.
+- When the user joins the classroom, a wallet will automatically be generated for them, if the classroom has that set up.
+- User is brought to dashboard, where they can see their classroom wallet, if one was created. If not, they see a message saying they don't have any wallets set up and to talk to their instructor.
+- On the dashboard, there is a button for the user to create new wallets, and ask which instructors they want to grant access to, if any.
+- Users may go into their settings to create a new Blockchain.
+
+#### Instructor account
+- User is asked if they want to set up a new Classroom.
+  - Classroom name
+  - Option to create a new Blockchain for the Classroom
+  - Automatic generation of wallet for new students, + options
+  - Option to generate class join code
+- User is asked if they want to set up a personal wallet.
+- User is brought to dashboard, where they can see all of their students.
+
+For all users:
+- When a user goes to the dashboard, if they do not have a wallet, they are told they don't have a wallet. Students are told to talk to instructor, Personal and Instructor are offered a link to make a new wallet.
+- When a user has a single wallet, there should not be a way to select what wallet they're using, for the sake of simplicity.
+- When a user has multiple wallets (this includes instructors), they have a dropdown of all wallets they have access to.
+
 ### Schema
 
 | Property | Description | Required? |
