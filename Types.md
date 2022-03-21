@@ -41,7 +41,7 @@ Wallets are central controllers over a set of funds.
 | `name` | Friendly name of this wallet, easier to read than the wallet ID. | No |
 | `admins` | Array of Mongo object IDs for users which have Admin controls over a wallet. Admins are able to add/remove funds, revert virtual transactions, etc. | No |
 | `members` | Array of Mongo object IDs for users which have basic controls over a wallet. Basic members are able to trade currencies with a wallet, but can't add new funds, etc. | No |
-| `balance` | Current balance in dollars. | Yes |
+| `balance` | Object containing the balance of this wallet in different currencies, including dollars. | Yes |
 
 ### Differences from the real world
 
