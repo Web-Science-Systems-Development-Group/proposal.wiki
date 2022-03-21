@@ -1,0 +1,104 @@
+# Types
+
+There are multiple types of objects and states of our application. We will be using a NoSQL database, however the content of this page is laid out in the form of a table to show all possible properties at the moment.
+
+## User
+
+Users are individual accounts from the SAML IdP.
+
+### Schema
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `id` | SAML ID of this account. No strict requirements on how this ID is structured, as it will depend on the SAML IdP. Not necessarily unique! If the user controlling this SAML ID has deleted an account, it could still exist in the DB. However, there will be no duplicate non-deleted users. | Yes |
+| `created` | Timestamp of when this user was created. | No |
+| `type` | Either "Personal", "Student", or "Instructor". If not set, presumably the user has not set up their user account yet and should be shown the intro screen. | No |
+| `deleted` | Timestamp of when this user was deleted. Deleted users are stored temporarily in case they need to be restored, but they should not be stored permanently. | No |
+
+## Session
+
+Sessions are how a user is identified through multiple requests to the server over a period of time.
+
+### Schema
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `for` | Mongo object ID of the user which this session is for. Not to be confused with SAML ID. | Yes |
+| `token` | Bearer token that was sent to the client when the session was created. Used to authenticate. | Yes |
+| `created` | Timestamp of when this session was created. | Yes |
+| `useragent` | User agent that created this session. Reserved for security checkups. | No |
+| `ip` | IP that was used to create this session. Reserved for security checkups. | No |
+
+## Wallet
+
+Wallets are central controllers over a set of funds. 
+
+### Schema
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `id` | Wallet identifier. Unique. This is what you use to send/receive funds. | Yes |
+| `name` | Friendly name of this wallet, easier to read than the wallet ID. | No |
+| `admins` | Array of Mongo object IDs for users which have Admin controls over a wallet. Admins are able to add/remove funds, revert virtual transactions, etc. | No |
+| `members` | Array of Mongo object IDs for users which have basic controls over a wallet. Basic members are able to trade currencies with a wallet, but can't add new funds, etc. | No |
+| `balance` | Current balance in dollars. | Yes |
+
+### Differences from the real world
+
+| Real World | Application |
+|-------------|------------|
+| Typically, you have a unique wallet for each currency. | Wallets are universal to all currencies. |
+| In order to add or remove funds, they must come from a transaction. | Wallet balance can be altered by a wallet admin. |
+| Wallets are completely anonymous and are controlled through a passphrase. Potential future feature to teach about security? | Members and Admins can see other Members and Admins who control the wallet. |
+
+## Blockchain
+
+Blockchains are essentially a currency. There are two types of blockchains:
+
+### Virtual blockchains
+
+Virtual blockchains are based on real-life blockchains, but don't include the full transaction chain. These types of blockchains cannot be created by users, and must be added to the database by a site admin. Users may exchange their wallet balance for currency on this blockchain by sending funds to a central wallet, which will buy and sell infinite currency at market value. Since it is virtual, their transaction has no impact on the market value. However, it will still appear on our own blockchain which other users can view (maybe).
+
+### Simple blockchains
+
+These are simple, local implementations of a blockchain within this application. These blockchains can be created by anyone and will have a set of administrators who are able to add funds into the pool, but cannot necessarily remove funds without removing them from the wallets of its users. Proof is not required, but can be enabled by the administrators. If proof is disabled, other methods of distribution may be selected, if desired.
+
+In these blockchains, there is no central exchange wallet, since the market is too small to automate. Instead, market price is determined by whatever the lowest exchange rate for sale is currently available. If none are available, it's whatever the last exchange rate was. Users can go into a table to find other wallets which are offering exchanges, and then accept those offers, if they so please.
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `ticker` | Ticker of this currency. Must be unique. | Yes |
+| `type` | Either "Virtual" or "Simple". | Yes |
+| `admins` | A list of Mongo object IDs referring to the admins of this blockchain. Admins can add and remove from 
+| `exchange` | Exchange wallet identifier which will buy and sell at market value in virtual markets. In simple markets, they are responsible for distributing currency upon consensus. | No |
+| `consensus_algorithm` | Algorithm to use for consensus (i.e. "proof of ____") on simple blockchains. Since the blockchain is centralized, proof is not necessary, but only for educational value and to stimulate the economy. | No |
+
+### Differences from the real world
+
+| Real World | Application |
+|-------------|------------|
+| Blockchains are at least partially decentralized, and therefore require a consensus algorithm. | All blockchains are centrally controlled, and therefore a consensus algorithm is not required. |
+| Blockchains do not have a single exchange; instead they're created by the free market. | In virtual blockchains, an exchange is inherent. |
+| Blockchains are not required to have a ticker. | You must have a ticker for each blockchain in our application because wallets are universal. | 
+
+## Transaction
+
+Transactions are between two wallets upon a blockchain.
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `id` | Identifier for this transaction. Algorithmically generated based off of the previous ID. | Yes |
+| `blockchain` | Blockchain which this transaction is on. | Yes |
+| `to` | Wallet identifier that the funds are being sent to. | Yes |
+| `from` | Wallet identifier that the funds are being sent from. | Yes |
+| `value` | Amount of currency which is being transferred. | Yes |
+| `proven` | Whether or not this transaction has been proven. If the parent blockchain doesn't have a proof system enabled, this is just immediately true. | No |
+
+### Differences from the real world
+
+| Real World | Application |
+|-------------|------------|
+| The blockchain is the universal truth for all transactions, even ones outside of a given exchange (what our app is, essentially). | Blockchains are scoped to within this application only. |
+| Transactions are final. | Transactions can be reversed by a market admin, as long as a new transaction has not yet been written on it. |
+| Transactions must be proven. | Proof is not required, but a feature which can be enabled by market admins. |
+| Transactions are often proven in bulk. | If proof is used, each transaction is proven individually due to the small market size. |
