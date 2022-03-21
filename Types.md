@@ -8,6 +8,8 @@ Users are individual accounts from the SAML IdP authentication server.
 
 ### Account creation process 
 
+This is my personal feedback on how account creation should go, but please add your own creativity if you think of anything.
+
 #### Personal accounts
 - A wallet is auto-created when the account is created.
 - User is prompted to enter their starting balance.
