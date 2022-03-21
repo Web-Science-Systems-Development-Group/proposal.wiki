@@ -87,6 +87,8 @@ These are simple, local implementations of a blockchain within this application.
 
 In these blockchains, there is no central exchange wallet, since the market is too small to automate. Instead, market price is determined by whatever the lowest exchange rate for sale is currently available. If none are available, it's whatever the last exchange rate was. Users can go into a table to find other wallets which are offering exchanges, and then accept those offers, if they so please.
 
+### Schema
+
 | Property | Description | Required? |
 |----------|-------------|-----------|
 | `ticker` | Ticker of this currency. Must be unique. | Yes |
@@ -107,6 +109,8 @@ In these blockchains, there is no central exchange wallet, since the market is t
 ## Transaction
 
 Transactions are between two wallets upon a blockchain.
+
+### Schema
 
 | Property | Description | Required? |
 |----------|-------------|-----------|
