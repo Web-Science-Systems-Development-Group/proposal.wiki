@@ -4,7 +4,7 @@ There are multiple types of objects and states of our application. We will be us
 
 ## User
 
-Users are individual accounts from the SAML IdP.
+Users are individual accounts from the SAML IdP authentication server.
 
 ### Schema
 
