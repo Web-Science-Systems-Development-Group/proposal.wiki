@@ -44,6 +44,8 @@ For all users:
 | Property | Description | Required? |
 |----------|-------------|-----------|
 | `id` | SAML ID of this account. No strict requirements on how this ID is structured, as it will depend on the SAML IdP. Not necessarily unique! If the user controlling this SAML ID has deleted an account, it could still exist in the DB. However, there will be no duplicate non-deleted users. | Yes |
+| `firstName` | First name of the user. May be able to get from SAML, otherwise ask on account creation. | No |
+| `lastName` | Last name of the user. May be able to get from SAML, otherwise ask on account creation. | No |
 | `created` | Timestamp of when this user was created. | No |
 | `type` | Either "Personal", "Student", or "Instructor". If not set, presumably the user has not set up their user account yet and should be shown the intro screen. | No |
 | `following` | Array of blockchain tickers which this user is following. | No |
