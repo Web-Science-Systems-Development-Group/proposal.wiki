@@ -1,6 +1,6 @@
 # Types
 
-There are multiple types of objects and states of our application. We will be using a NoSQL database, however the content of this page is laid out in the form of a table to show all possible properties at the moment.
+There are multiple types of objects and states of our application. We will be using a NoSQL database, however the content of this page is laid out in the form of a table to show all possible properties at the moment. This is a live document and will adapt as development progresses.
 
 ## User
 
@@ -40,6 +40,8 @@ Admins can set up their classroom to automatically create a new wallet for stude
 - Set starting balances for virtual blockchains upon creation
 - Set starting balances for simple blockchains which are part of this classroom upon creation
 - Auto-delete wallet when student leaves classroom
+
+### Schema
 
 | Property | Description | Required? |
 |----------|-------------|-----------|
