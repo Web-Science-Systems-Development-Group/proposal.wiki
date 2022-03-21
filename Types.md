@@ -29,6 +29,25 @@ Sessions are how a user is identified through multiple requests to the server ov
 | `useragent` | User agent that created this session. Reserved for security checkups. | No |
 | `ip` | IP that was used to create this session. Reserved for security checkups. | No |
 
+## Classroom
+
+Classrooms are a way for instructors to monitor the transactions of their students.
+
+Admins can set up their classroom to automatically create a new wallet for students when they join, which will be linked to this classroom, giving the admins the ability to restrict wallet permissions. Classrooms should be able to control the following in the wallets they create:
+- Deny students deleting the wallet
+- Deny students (with admin permissions) from being able to add other users to the wallet
+- Do not add students to wallet admin list when created
+- Set starting balances for virtual blockchains upon creation
+- Set starting balances for simple blockchains which are part of this classroom upon creation
+- Auto-delete wallet when student leaves classroom
+
+| Property | Description | Required? |
+|----------|-------------|-----------|
+| `codes` | Array of codes which users can use to join the classroom. Having multiple codes allows the instructor to track how a user joined based off of what code they used. | No |
+| `admins` | Array of Mongo object IDs referring to users who have admin permissions over this classroom. I.e., instructors. | Yes |
+| `students` | Array of Mongo object IDs referring to users who are students within this classroom. Admins are auto-added to their classroom-created wallets, and therefore see all their transactions. | No |
+| `autowallet` | Settings for the wallet automatically created when a student joins. If not provided then a wallet won't be auto-created. | No |
+
 ## Wallet
 
 Wallets are central controllers over a set of funds. 
