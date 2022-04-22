@@ -48,11 +48,11 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>>> `PATCH :member/` - Update membership status of a specific member of this classroom. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>>>> `DELETE :member/` - Remove a member from this classroom. Can also remove yourself. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
->>> `GET accounts/` - Get a list of accounts you own. Requires auth. Returns: 200, 401<br>
->>> `PUT accounts/` - Create a new personal account. Managed accounts are done via classrooms. Requires auth. Returns: 200, 400, 401<br>
->>>> `GET :id/` - Get information about a specific account you own or you manage. Requires auth. Returns: 200, 401, 403, 404<br>
->>>> `PATCH :id/` - Update information about your account, or the account you manage. Requires auth. Returns: 200, 401, 403, 404<br>
->>>> `DELETE :id/` - Delete an account, or an account you manage. Requires auth. Returns: 200, 401, 403, 404<br>
+>>> `GET wallets/` - Get a list of wallets you own. Requires auth. Returns: 200, 401<br>
+>>> `PUT wallets/` - Create a new personal wallet. Managed wallets are done via classrooms. Requires auth. Returns: 200, 400, 401<br>
+>>>> `GET :id/` - Get information about a specific wallet you own or you manage. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>> `PATCH :id/` - Update information about your wallet, or the wallet you manage. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>> `DELETE :id/` - Delete a wallet, or a wallet you manage. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency under a given account. Requires auth. Returns: 202, 401<br>
