@@ -30,7 +30,7 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401<br>
 >>>>>> `PUT :ticker/` - Start following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
 >>>>>> `DELETE :ticker/` - Stop following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
->>>> <br>
+>>>>
 >>>> `GET login/` - Initiates login for a user via SAML 2.0. Requires NOT auth. Returns: 200, 403<br>
 >>>>> `POST verify/` - Verify a given SAML response. Requires NOT auth. Returns: 200, 400, 401, 403<br>
 >>>>
