@@ -57,8 +57,7 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency under a given account. Requires auth. Returns: 202, 401<br>
 >>>
->>> `GET leaderboard/` - Get a list of available leaderboards and their titles. Returns: 200<br>
->>>> `GET :id/` - Get all of the top positions on a given leaderboard. If authenticated, returns your position as well. Returns: 200, 404<br>
->>>>> `GET :user/` - Get a specific user's position on the leaderboard. Returns: 200, 404<br>
+>>> `GET leaderboard/` - Get all of the top positions on a the leaderboard. If authenticated, returns your position as well. Returns: 200, 404<br>
+>>>> `GET :user/` - Get a specific user's position on the leaderboard. Returns: 200, 404<br>
 >>>
 >>> `GET news/` - Get the latest crypto currency news. Returns: 200<br>
