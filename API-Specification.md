@@ -28,7 +28,7 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>> `GET :id/` - Gets a user. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>>> `GET following/` - Get all of the crypto currencies you are currently following. Requies auth. Returns: 200, 401<br>
 >>>>>> `PUT :ticker/` - Start following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
->>>>>> `DELETE :ticker/` - Stop following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>\
+>>>>>> `DELETE :ticker/` - Stop following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
 >>>
 >>> `GET classroom/` - Get a list of your current classrooms. Requires auth. Returns: 200, 401, 403<br>
 >>> `POST classroom/` - Join a classroom via a classroom code. Requires auth. Returns: 200, 400, 401, 403, 404<br>
