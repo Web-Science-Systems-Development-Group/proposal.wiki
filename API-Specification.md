@@ -8,11 +8,9 @@ All endpoints will point back to their version root (e.g. `/api/v1/`) which retu
 
 ## Authentication
 
-This application is planned to support SAML 2.0 as the main and only way to authenticate in its initial release. For this, use the SAML2 SP protocol. More information on this will come later, if necessary.
+The user is able to authenticate via Google, using Firebase. To create an account, send a `GET` request to `/api/v1/user`, with the Google access token in the Authorization header using `Bearer` mode (e.g. `Authorization: Bearer abcd...xyz`). This will return basic account information (namely the account object ID). That ID is then used for other actions related to your account.
 
-During development, you may use a basic `Authorization` header on the `/login` endpoint, where the username is the user you want to log into and the password is a shared password set in your application's config file. This method of Authorization should only work on `localhost`, if the password is correct, and if the application was launched in development mode.
-
-Once authenticated, the browser will receive a bearer token. This token can be sent to the API via the header `Authorization: Bearer <token>`. Eventually, this token will expire, the server will no longer recognize it as valid, and they will have to re-authenticate with the IdP. The client should automatically send a request to the `/login` endpoint.
+Every time you need to access a protected API endpoint, just include the Google authorization token the same way you did when initially creating the account.
 
 ## Modifications
 
