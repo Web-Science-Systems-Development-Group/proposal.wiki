@@ -29,8 +29,8 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>>>>> `DELETE :ticker/` - Stop following a given crypto currency. Requires auth. Returns: 200, 401, 404<br>
 >>>
 >>> `GET classroom/` - Get a list of your current classrooms. Requires auth. Returns: 200, 401, 403<br>
->>> `POST classroom/` - Join a classroom via a classroom code. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>> `PUT classroom/` - Create a classroom. Requires auth. Returns: 200, 400, 401, 403<br>
+>>>> `POST :code/` - Join a classroom via a classroom code. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>> `GET :id/` - Get a classroom with a specified ID. If the user is an Instructor, they may get different info from a Student. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>> `PATCH :id/` - Update classroom settings. Requires auth. Returns: 200, 400, 401, 403, 404<br>
 >>>> `DELETE :id/` - Delete a classroom. Requires auth. Returns: 204, 401, 403, 404<br>
