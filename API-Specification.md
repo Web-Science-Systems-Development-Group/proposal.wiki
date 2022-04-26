@@ -44,7 +44,7 @@ This spec is not necessarily complete. As the app progresses and design choices 
 >>> `PUT wallets/` - Create a new personal wallet. Managed wallets are done via classrooms. Requires auth. Returns: 200, 400, 401<br>
 >>>> `GET :id/` - Get information about a specific wallet you own or you manage. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>> `PATCH :id/` - Update information about your wallet, or the wallet you manage. Requires auth. Returns: 200, 401, 403, 404<br>
->>>> `DELETE :id/` - Delete a wallet, or a wallet you manage. Requires auth. Returns: 200, 401, 403, 404<br>
+>>>> `DELETE :id/` - Remove yourself from a wallet that you are a member of. Requires auth. Returns: 200, 401, 403, 404<br>
 >>>
 >>> `GET crypto/` - Get a list of crypto currencies. Returns: 200<br>
 >>>> `POST :ticker/` - Submits a transaction to be processed for a given crypto currency under a given account. Requires auth. Returns: 202, 401<br>
